@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>سيادة الأرض | Terra Command — الموقع الرسمي للتحميل</title>
+  <meta name="description" content="الموقع الرسمي لتحميل لعبة الاستراتيجية العسكرية العربية سيادة الأرض (Terra Command) لأجهزة أندرويد — أونلاين 1v1، كتائب، صمود لانهائي، وعالم مفتوح.">
+  <meta name="theme-color" content="#06121b">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Animated 60 FPS Green Land Topographic & Tactical Radar Background -->
+  <canvas id="bg-radar-canvas" class="bg-radar-canvas" aria-hidden="true"></canvas>
+
+  <div class="portal-shell">
+    <!-- Top Brand Header -->
+    <header class="portal-header">
+      <div class="brand-lockup">
+        <div class="radar-emblem" aria-hidden="true">
+          <svg viewBox="0 0 128 128" width="44" height="44">
+            <defs>
+              <linearGradient id="wpG1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5c542"/>
+                <stop offset="52%" stop-color="#4ade80"/>
+                <stop offset="100%" stop-color="#1ea866"/>
+              </linearGradient>
+            </defs>
+            <circle cx="64" cy="64" r="56" fill="#071522" stroke="url(#wpG1)" stroke-width="5"/>
+            <circle cx="64" cy="64" r="40" fill="none" stroke="rgba(45,212,133,0.45)" stroke-width="2" stroke-dasharray="10 6"/>
+            <circle cx="64" cy="64" r="22" fill="none" stroke="rgba(245,197,66,0.55)" stroke-width="2"/>
+            <path d="M64 64 L64 14 A50 50 0 0 1 107 39 Z" fill="rgba(45,212,133,0.28)"/>
+            <line x1="64" y1="12" x2="64" y2="24" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/>
+            <line x1="64" y1="104" x2="64" y2="116" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/>
+            <line x1="12" y1="64" x2="24" y2="64" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/>
+            <line x1="104" y1="64" x2="116" y2="64" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="64,46 78,64 64,82 50,64" fill="#0c1d2e" stroke="url(#wpG1)" stroke-width="3"/>
+            <circle cx="64" cy="64" r="5" fill="#f5c542"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">سيادة الأرض</div>
+          <div class="brand-en" dir="ltr">TERRA COMMAND • GREEN LAND</div>
+        </div>
+      </div>
+
+      <div class="header-right-pills">
+        <span id="hdr-ver-pill" class="chip gold">الإصدار 15.0</span>
+        <span class="chip emerald">Android APK</span>
+      </div>
+    </header>
+
+    <!-- Live Emergency Maintenance Banner (auto-controlled from Siyadat Store!) -->
+    <div id="portal-maint-banner" class="maint-banner hidden" role="alert">
+      <div class="maint-ico">🛠</div>
+      <div>
+        <strong>تنبيه صيانة طارئة للخوادم</strong>
+        <p id="portal-maint-text">جاري إجراء صيانة وتحسينات سريعة للخوادم — سنعود خلال دقائق!</p>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-card">
+      <div class="hero-top-tag">
+        <span class="live-dot"></span>
+        <span id="hero-edition-badge">البوابة الرسمية للتحميل المباشر • HAZEM STORE</span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">ابنِ دولتك، قُد جيوشك، وفرض <span class="gold-txt">سيادتك على الأرض</span></h1>
+      <p id="hero-subtitle" class="hero-subtitle">
+        لعبة الاستراتيجية العسكرية العربية الأضخم على أندرويد — معارك برية وبحرية وجوية بسرعة 60 FPS، عالم مفتوح قارّي، كتائب، ومبارزات أونلاين 1v1!
+      </p>
+
+      <!-- Live Community Stats (Synced from Firebase!) -->
+      <div class="live-stats-row">
+        <div class="lstat-box">
+          <b id="stat-total-players">—</b>
+          <span>👥 قائد مسجّل في السيرفر</span>
+        </div>
+        <div class="lstat-box is-online">
+          <b id="stat-online-now">—</b>
+          <span>🟢 متصلون الآن في الميدان</span>
+        </div>
+        <div class="lstat-box is-ver">
+          <b id="stat-live-version">15.0</b>
+          <span>📦 أحدث إصدار رسمي</span>
+        </div>
+      </div>
+
+      <!-- Primary Direct Download Box -->
+      <div class="download-box">
+        <div id="update-note-strip" class="update-note-strip hidden"></div>
+        <div class="dl-actions">
+          <a id="btn-primary-download" class="btn btn-download" href="https://t.me/SiyadatAlArd" target="_blank" rel="noopener">
+            <span class="dl-ico">⬇</span>
+            <span class="dl-txt">
+              <strong id="dl-btn-title">تحميل سيادة الأرض (APK مباشر)</strong>
+              <small id="dl-btn-sub">مجانية بالكامل • أندرويد • تعمل أوفلاين وأونلاين</small>
+            </span>
+          </a>
+          <a id="btn-backup-telegram" class="btn btn-tg-backup" href="https://t.me/SiyadatAlArd" target="_blank" rel="noopener">
+            ✈ تحميل بديل عبر تيليغرام
+          </a>
+        </div>
+        <div class="dl-meta-row">
+          <span>✔ رابط رسمي وآمن 100%</span>
+          <span>•</span>
+          <span>⚡ خفيفة وتعمل على جميع الهواتف</span>
+          <span>•</span>
+          <span>🛡 بدون إعلانات مزعجة</span>
+        </div>
+      </div>
+
+      <!-- Prominent Official Social Pages Bar -->
+      <div class="social-bar-card">
+        <div class="social-bar-lbl">🌐 تابع صفحاتنا الرسمية للأخبار والتحديثات والبطولات:</div>
+        <div class="social-btns-grid">
+          <a id="soc-link-tg" class="soc-btn is-tg" href="https://t.me/SiyadatAlArd" target="_blank" rel="noopener">
+            <span class="soc-ico">✈</span>
+            <div><strong>قناة تيليغرام</strong><small dir="ltr">@SiyadatAlArd</small></div>
+          </a>
+          <a id="soc-link-fb" class="soc-btn is-fb" href="https://www.facebook.com/share/p/1E6fN62X9L/" target="_blank" rel="noopener">
+            <span class="soc-ico">📘</span>
+            <div><strong>صفحة فيسبوك</strong><small>الأخبار والمنشورات</small></div>
+          </a>
+          <a id="soc-link-ig" class="soc-btn is-ig" href="https://www.instagram.com/siyadat.alard?cnvx=bjF1MmxyaGF3aDNs" target="_blank" rel="noopener">
+            <span class="soc-ico">📸</span>
+            <div><strong>حساب إنستغرام</strong><small dir="ltr">@siyadat.alard</small></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Latest Official Announcement from Siyadat Store (/announcements) -->
+    <section id="live-ann-section" class="portal-section hidden">
+      <div class="sec-head">
+        <h2>📢 آخر إعلان رسمي من القيادة</h2>
+        <span id="live-ann-date" class="chip cyan">—</span>
+      </div>
+      <div class="ann-card">
+        <img id="live-ann-img" class="ann-img hidden" alt="صورة الإعلان الرسمي">
+        <strong id="live-ann-title" class="ann-title"></strong>
+        <p id="live-ann-body" class="ann-body"></p>
+      </div>
+    </section>
+
+    <!-- Features Showcase (Auto-switches cleanly between 15.0 & 16.0 via Siyadat Store!) -->
+    <section class="portal-section">
+      <div class="sec-head">
+        <h2 id="features-sec-title">⚔ أبرز مميزات الإصدار الحالي</h2>
+        <span id="features-sec-badge" class="chip emerald">أرض خضراء • 60 FPS</span>
+      </div>
+      <div id="features-grid" class="features-grid"></div>
+    </section>
+
+    <!-- 3-Step Easy Android APK Installation Guide -->
+    <section class="portal-section">
+      <div class="sec-head">
+        <h2>📱 طريقة التثبيت في 3 خطوات (30 ثانية)</h2>
+        <span class="chip gold">دليل سريع</span>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <strong>اضغط «تحميل APK مباشر»</strong>
+          <p>سيبدأ تحميل ملف اللعبة مباشرةً من خوادم GitHub السريعة (أو عبر زر تيليغرام البديل).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <strong>اسمح بالتثبيت على جهازك</strong>
+          <p>افتح الملف المحمّل؛ وإذا طلب النظام «السماح من هذا المصدر» فعّل الخيار لمرة واحدة فقط.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <strong>سجّل دخولك وانطلق!</strong>
+          <p>اختر اسم القائد، انضم لكتيبة أو خُض معاركك أوفلاين وأونلاين بحفظ سحابي دائم.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+      <div class="footer-brand">🏆 سيادة الأرض | Terra Command — تم تطويرها بواسطة <strong>HAZEM STORE (حازم الشوفي)</strong> و<strong>محمد خالد</strong></div>
+      <div class="footer-links">
+        <a id="ft-tg" href="https://t.me/SiyadatAlArd" target="_blank" rel="noopener">تيليغرام</a>
+        <span>•</span>
+        <a id="ft-fb" href="https://www.facebook.com/share/p/1E6fN62X9L/" target="_blank" rel="noopener">فيسبوك</a>
+        <span>•</span>
+        <a id="ft-ig" href="https://www.instagram.com/siyadat.alard?cnvx=bjF1MmxyaGF3aDNs" target="_blank" rel="noopener">إنستغرام</a>
+        <span>•</span>
+        <a href="https://wa.me/963993369150" target="_blank" rel="noopener">واتساب الطوارئ</a>
+      </div>
+      <div class="footer-copy">جميع الحقوق محفوظة © 2026 HAZEM STORE</div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
