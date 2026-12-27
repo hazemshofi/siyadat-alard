@@ -11,7 +11,7 @@
   <meta property="og:title" content="سيادة الأرض | Terra Command — التحميل الرسمي المباشر">
   <meta property="og:description" content="ابنِ دولتك، قُد جيوشك، وفرض سيادتك على الأرض — تحميل مباشر APK لأجهزة أندرويد.">
   <meta property="og:image" content="./logo.png">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=4">
 </head>
 <body>
   <!-- CINEMATIC 60 FPS OFFICIAL LOGO INTRO SPLASH (Tap anywhere to skip) -->
@@ -86,6 +86,83 @@
 
   <!-- 60 FPS Green Land Topographic, Grid, Radar & Floating Gold Particles Canvas -->
   <canvas id="bg-radar-canvas" class="bg-radar-canvas" aria-hidden="true"></canvas>
+
+
+  <!-- v4.0 PROTECTION LAYER: CHARMING SWINGING "CLOSED SHOP" SIGN OVERLAY (Controlled Live from Siyadat Store!) -->
+  <section id="portal-lock-screen" class="portal-lock-screen hidden" aria-live="polite">
+    <div class="lock-shutter-awning" aria-hidden="true"></div>
+    <div class="lock-stage">
+      <!-- Swinging Shop Sign Assembly (Pivots Smoothly from Top Golden Nail!) -->
+      <div id="swinging-sign-rig" class="swinging-sign-rig" title="اضغط لهزّ اللوحة!">
+        <!-- Brass Mounting Nail -->
+        <div class="sign-nail" aria-hidden="true"></div>
+        <!-- Dual Golden Hanging Ropes SVG -->
+        <svg class="sign-ropes-svg" viewBox="0 0 320 66" width="320" height="66" aria-hidden="true">
+          <defs>
+            <linearGradient id="ropeG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <line x1="160" y1="6" x2="46" y2="62" stroke="url(#ropeG)" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="160" y1="6" x2="274" y2="62" stroke="url(#ropeG)" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="46" cy="61" r="5" fill="#0d1e2e" stroke="#f5c542" stroke-width="2.4"/>
+          <circle cx="274" cy="61" r="5" fill="#0d1e2e" stroke="#f5c542" stroke-width="2.4"/>
+        </svg>
+
+        <!-- Charming Hanging Plaque Board -->
+        <div class="sign-board">
+          <div class="sign-board-inner">
+            <div class="sign-ribbon-top">
+              <span class="lantern-dot"></span>
+              <span class="sign-closed-tag">🔒 مغلق</span>
+              <span class="lantern-dot"></span>
+            </div>
+
+            <div class="sign-logo-row">
+              <img src="./logo.png" alt="سيادة الأرض" class="sign-logo-img" width="52" height="52">
+              <div class="sign-brand-txt">
+                <strong>سيادة الأرض</strong>
+                <small dir="ltr">TERRA COMMAND</small>
+              </div>
+            </div>
+
+            <h1 id="lock-sign-title" class="lock-sign-title">الموقع مغلق مؤقتاً</h1>
+
+            <div class="sign-divider">
+              <span></span><i>✦</i><span></span>
+            </div>
+
+            <div id="lock-sign-reason" class="lock-sign-reason">
+              نستعد حالياً لإطلاق التحديث المنتظر — ترقّبوا الافتتاح في الموعد الموعود!
+            </div>
+
+            <!-- Optional Promised Date Label & Live Countdown -->
+            <div id="lock-reopen-wrap" class="lock-reopen-wrap hidden">
+              <div id="lock-reopen-label" class="lock-reopen-label"></div>
+              <div id="lock-countdown-grid" class="lock-countdown-grid hidden" dir="ltr">
+                <div class="cd-cell"><b id="cd-days">00</b><span>يوم</span></div>
+                <div class="cd-cell"><b id="cd-hours">00</b><span>ساعة</span></div>
+                <div class="cd-cell"><b id="cd-mins">00</b><span>دقيقة</span></div>
+                <div class="cd-cell"><b id="cd-secs">00</b><span>ثانية</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fixed Action & Official Social Pages Strip Underneath (Easy to Tap!) -->
+      <div class="lock-bottom-panel">
+        <div class="lock-bottom-note">🌐 تابع صفحاتنا الرسمية لتصلك لحظة فتح الموقع والإطلاق فور إعلانها:</div>
+        <div class="lock-social-row">
+          <a id="lsoc-tg" class="lsoc-pill is-tg" href="https://t.me/SiyadatAlArd" target="_blank" rel="noopener">✈ تيليغرام</a>
+          <a id="lsoc-fb" class="lsoc-pill is-fb" href="https://www.facebook.com/share/p/1E6fN62X9L/" target="_blank" rel="noopener">📘 فيسبوك</a>
+          <a id="lsoc-ig" class="lsoc-pill is-ig" href="https://www.instagram.com/siyadat.alard?cnvx=bjF1MmxyaGF3aDNs" target="_blank" rel="noopener">📸 إنستغرام</a>
+        </div>
+        <button id="btn-lock-recheck" class="lock-recheck-btn" type="button">🔄 التحقق الآن (هل فُتح الموقع؟)</button>
+      </div>
+    </div>
+  </section>
 
   <!-- STICKY LUXURY COMMAND NAVIGATION HEADER -->
   <header class="sticky-nav">
@@ -332,6 +409,6 @@
   </main>
 
   <div id="portal-toast" class="portal-toast hidden"></div>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

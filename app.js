@@ -106,6 +106,7 @@
     var DURATION = 2.35, t = 0, lastTs = 0, closed = false, titleIn = false;
     function finish() {
       if (closed) return;
+      if (!global.__portalGateReady && t < 1.6) return; // Prevents flashing download page before Firebase lock check finishes!
       closed = true;
       root.classList.add('is-fade-out');
       setTimeout(function () { if (root && root.parentNode) root.parentNode.removeChild(root); }, 460);
@@ -300,8 +301,100 @@
     if ($('btn-backup-telegram')) $('btn-backup-telegram').href = tg;
   }
 
+
+  /* ===== v4.0: Portal Protection Layer + Charming Swinging Closed Sign + Live Countdown ===== */
+  var lockCountdownTimer = null;
+
+  function linkifySafeHtml(txt) {
+    var safe = String(txt || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return safe.replace(/(https?:\/\/[^\s<]+)/g, '<a class="ann-inline-link" href="$1" target="_blank" rel="noopener">$1</a>');
+  }
+
+  function applyPortalLockState(ctl) {
+    var c = (ctl && typeof ctl === 'object') ? ctl : {};
+    var lockScreen = $('portal-lock-screen');
+    if (!lockScreen) return false;
+
+    var soc = c.socialLinks || DEFAULT_SOCIAL;
+    if ($('lsoc-tg')) $('lsoc-tg').href = soc.telegram || DEFAULT_SOCIAL.telegram;
+    if ($('lsoc-fb')) $('lsoc-fb').href = soc.facebook || DEFAULT_SOCIAL.facebook;
+    if ($('lsoc-ig')) $('lsoc-ig').href = soc.instagram || DEFAULT_SOCIAL.instagram;
+
+    if (!c.portalLocked) {
+      document.body.classList.remove('is-portal-locked');
+      lockScreen.classList.add('hidden');
+      if (lockCountdownTimer) { clearInterval(lockCountdownTimer); lockCountdownTimer = null; }
+      return false;
+    }
+
+    // LOCKED! Hide full portal & neutralize download links as an extra protection layer
+    document.body.classList.add('is-portal-locked');
+    if ($('btn-primary-download')) $('btn-primary-download').setAttribute('href', '#');
+    lockScreen.classList.remove('hidden');
+
+    if ($('lock-sign-title')) $('lock-sign-title').textContent = c.portalLockTitle || 'الموقع مغلق مؤقتاً';
+    if ($('lock-sign-reason')) {
+      $('lock-sign-reason').innerHTML = linkifySafeHtml(c.portalLockReason || 'نستعد حالياً لإطلاق التحديث المنتظر — ترقّبوا الافتتاح في الموعد الموعود!');
+    }
+
+    var reopenWrap = $('lock-reopen-wrap');
+    var reopenLbl  = $('lock-reopen-label');
+    var cdGrid     = $('lock-countdown-grid');
+    var targetTs   = Number(c.portalReopenAt || 0);
+    var labelStr   = String(c.portalReopenLabel || '').trim();
+
+    if (lockCountdownTimer) { clearInterval(lockCountdownTimer); lockCountdownTimer = null; }
+
+    if (targetTs > 0 || labelStr) {
+      if (reopenWrap) reopenWrap.classList.remove('hidden');
+      if (reopenLbl) {
+        if (labelStr) {
+          reopenLbl.textContent = '📅 ' + labelStr;
+          reopenLbl.classList.remove('hidden');
+        } else if (targetTs > 0) {
+          try {
+            var dStr = new Date(targetTs).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+            reopenLbl.textContent = '📅 الموعد الموعود: ' + dStr;
+            reopenLbl.classList.remove('hidden');
+          } catch (e) { reopenLbl.classList.add('hidden'); }
+        } else {
+          reopenLbl.classList.add('hidden');
+        }
+      }
+
+      if (targetTs > 0 && cdGrid) {
+        cdGrid.classList.remove('hidden');
+        function pad2(n) { return n < 10 ? ('0' + n) : String(n); }
+        function tickCd() {
+          var diff = Math.max(0, targetTs - Date.now());
+          var d = Math.floor(diff / 86400000);
+          var h = Math.floor((diff % 86400000) / 3600000);
+          var m = Math.floor((diff % 3600000) / 60000);
+          var s = Math.floor((diff % 60000) / 1000);
+          if ($('cd-days'))  $('cd-days').textContent  = pad2(d);
+          if ($('cd-hours')) $('cd-hours').textContent = pad2(h);
+          if ($('cd-mins'))  $('cd-mins').textContent  = pad2(m);
+          if ($('cd-secs'))  $('cd-secs').textContent  = pad2(s);
+          if (diff <= 0) {
+            clearInterval(lockCountdownTimer); lockCountdownTimer = null;
+            if (reopenLbl) { reopenLbl.textContent = '✨ حان الموعد! جاري التحقق من الفتح...'; reopenLbl.classList.remove('hidden'); }
+            fbGet('/config/app_control', 7000).then(applyAppControl).catch(function () {});
+          }
+        }
+        tickCd();
+        lockCountdownTimer = setInterval(tickCd, 1000);
+      } else if (cdGrid) {
+        cdGrid.classList.add('hidden');
+      }
+    } else if (reopenWrap) {
+      reopenWrap.classList.add('hidden');
+    }
+    return true;
+  }
+
   function applyAppControl(ctl) {
     var c = (ctl && typeof ctl === 'object') ? ctl : {};
+    if (applyPortalLockState(c)) return;
     var preview16 = false;
     try { preview16 = (new URLSearchParams(global.location.search).get('preview') === '16'); } catch (e) {}
 
@@ -345,7 +438,7 @@
   }
 
   function loadLiveStatsAndAnnouncements() {
-    fbGet('/config/app_control', 7000).then(applyAppControl).catch(function () { applyAppControl(null); });
+    fbGet('/config/app_control', 4500).then(function (ctl) { global.__portalGateReady = true; applyAppControl(ctl); }).catch(function () { global.__portalGateReady = true; applyAppControl(null); });
 
     fbGet('/players.json?shallow=true', 7500).then(function (keysObj) {
       var total = (keysObj && typeof keysObj === 'object') ? Object.keys(keysObj).length : 0;
@@ -374,7 +467,7 @@
       arr.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
       var top = arr[0];
       if ($('live-ann-title')) $('live-ann-title').textContent = top.title;
-      if ($('live-ann-body')) $('live-ann-body').textContent = top.body || '';
+      if ($('live-ann-body')) $('live-ann-body').innerHTML = linkifySafeHtml(top.body || '');
       if ($('live-ann-date') && top.createdAt) {
         try { $('live-ann-date').textContent = new Date(top.createdAt).toLocaleDateString('ar-EG'); } catch (e) {}
       }
@@ -394,6 +487,29 @@
     initScrollReveal();
     loadLiveStatsAndAnnouncements();
 
+    var signRig = $('swinging-sign-rig');
+    if (signRig) {
+      signRig.addEventListener('click', function () {
+        signRig.classList.remove('is-nudged');
+        void signRig.offsetWidth;
+        signRig.classList.add('is-nudged');
+      });
+    }
+    var recheckBtn = $('btn-lock-recheck');
+    if (recheckBtn) {
+      recheckBtn.addEventListener('click', function () {
+        recheckBtn.disabled = true; recheckBtn.textContent = '⏳ جاري التحقق...';
+        fbGet('/config/app_control', 7000).then(function (ctl) {
+          recheckBtn.disabled = false; recheckBtn.textContent = '🔄 التحقق الآن (هل فُتح الموقع؟)';
+          applyAppControl(ctl);
+          if (ctl && ctl.portalLocked) showToast('🔒 ما زال الموقع مغلقاً حالياً — تابع صفحاتنا الرسمية!');
+          else showToast('🟢 فُتح الموقع! أهلاً بك في سيادة الأرض!');
+        }).catch(function () {
+          recheckBtn.disabled = false; recheckBtn.textContent = '🔄 التحقق الآن (هل فُتح الموقع؟)';
+          showToast('📶 تعذّر التحقق — تأكد من اتصالك بالإنترنت.');
+        });
+      });
+    }
     var shareBtn = $('btn-copy-portal-link');
     if (shareBtn) {
       shareBtn.addEventListener('click', function () {
