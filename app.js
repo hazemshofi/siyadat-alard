@@ -1,8 +1,8 @@
 /*!
  * =====================================================================
- * سيادة الأرض | Terra Command — منطق البوابة الرسمية على GitHub Pages
+ * سيادة الأرض | Terra Command — محرك البوابة الرسمية الفاخرة v2.0 (GitHub Pages)
  * متصل لحظياً بـ Firebase (/config/app_control • /players • /public_profiles • /announcements)
- * يتحوّل تلقائياً من 15.0 إلى 16.0 لحظة نشر التحديث من متجر السيادة (صفر تسريب لـ 17)!
+ * يتحوّل تلقائياً بين 15.0 و16.0 من متجر السيادة (صفر تسريب لـ 17)
  * المالك والمطوّر : حازم الشوفي (Hazem Alshoufi) — HAZEM STORE
  * =====================================================================
  */
@@ -16,7 +16,6 @@
     instagram: 'https://www.instagram.com/siyadat.alard?cnvx=bjF1MmxyaGF3aDNs'
   };
 
-  // Current Live Release (15.0) — Zero mention of 16 or 17!
   var FEATURES_15 = [
     { ico: '⚔', title: 'أونلاين 1v1 وحروب الكتائب', desc: 'تحدَّ أصدقاءك في مبارزات 1v1 حية، أسِّس كتيبتك الخاصة بدردشة فورية، وتصدَّر التصنيف العالمي.' },
     { ico: '🌍', title: 'عالم مفتوح قارّي وهضاب وجسور', desc: 'خرائط عربية وعالمية شاسعة بضباب الحرب، جسور استراتيجية قابلة للتدمير والترميم، وأنفاق تكتيكية تحت الأرض والبحر.' },
@@ -24,7 +23,6 @@
     { ico: '🚀', title: 'ترسانة حديثة 60 FPS أوفلاين وأونلاين', desc: 'دبابات، راجمات هيمارس، مروحيات أباتشي، مقاتلات شبحية، غواصات، دفاع جوي C-RAM وليزر، وسكنات دول ومعمار إيبك.' }
   ];
 
-  // Auto-activates ONLY when Owner publishes latestVersion >= 16.0 in Siyadat Store (or visits ?preview=16)!
   var FEATURES_16 = [
     { ico: '📖', title: 'طور القصة الجديد: «ملحمة بلاد الصدع»', desc: 'الموسم الأول كاملاً: 5 فصول و12 مهمة تكتيكية على 12 خريطة مستقلة بألغاز الانطفاء والجسور والأنفاق.' },
     { ico: '💻', title: 'سطح مكتب القائد (SADAR-OS)', desc: 'واتساب عمليات تفاعلي بقرارات مصيرية تغيّر مجرى الحرب، فيسبوك لرصد الرأي العام، وأرشيف ملفات سرية!' },
@@ -33,6 +31,16 @@
   ];
 
   function $(id) { return document.getElementById(id); }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('portal-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3000);
+  }
 
   function parseVerMajor(vStr) {
     var m = String(vStr || '').trim().replace(/^v/i, '').match(/^(\d+)/);
@@ -56,22 +64,219 @@
   function animateNumber(el, targetVal) {
     if (!el) return;
     var end = Math.max(0, Math.floor(Number(targetVal) || 0));
-    var start = 0, dur = 650, t0 = performance.now();
+    var dur = 750, t0 = performance.now();
     function tick(now) {
       var p = Math.min(1, (now - t0) / dur);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(start + (end - start) * eased).toLocaleString('en-US');
+      el.textContent = Math.round(end * eased).toLocaleString('en-US');
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
   }
 
+  /* ===== 1. CINEMATIC 60 FPS OFFICIAL LOGO INTRO SPLASH ===== */
+  function runPortalSplash() {
+    var root = $('portal-splash');
+    if (!root) return;
+    var cv = $('splash-dust-cv'), ctx = cv ? cv.getContext('2d') : null;
+    var L1 = root.querySelector('[data-sp="l1"]');
+    var L2 = root.querySelector('[data-sp="l2"]');
+    var L3 = root.querySelector('[data-sp="l3"]');
+    var L4 = root.querySelector('[data-sp="l4"]');
+    var draws = root.querySelectorAll('[data-sp-draw="1"]');
+    var arcs  = root.querySelectorAll('[data-sp-arc="1"]');
+    var sweep = root.querySelector('[data-sp-sweep="1"]');
+    var pulse = root.querySelector('[data-sp-pulse="1"]');
+    var sheen = root.querySelector('[data-sp-sheen="1"]');
+    var tBlk  = $('splash-title-block');
+    var pBar  = $('splash-progress-bar');
+
+    function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+    function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
+    function easeOutCubic(x) { var u = clamp01(x); return 1 - Math.pow(1 - u, 3); }
+    function easeOutBack(x) { var u = clamp01(x), c1 = 1.45, c3 = 2.45; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); }
+    function easeInOutQuart(x) { var u = clamp01(x); return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2; }
+
+    var dust = [];
+    for (var i = 0; i < 24; i++) {
+      dust.push({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 2.5, vy: -0.018 - Math.random() * 0.02, ph: Math.random() * 6.28, gold: i % 2 === 0 });
+    }
+    if (cv) { cv.width = Math.max(320, global.innerWidth); cv.height = Math.max(320, global.innerHeight); }
+
+    var DURATION = 2.35, t = 0, lastTs = 0, closed = false, titleIn = false;
+    function finish() {
+      if (closed) return;
+      closed = true;
+      root.classList.add('is-fade-out');
+      setTimeout(function () { if (root && root.parentNode) root.parentNode.removeChild(root); }, 460);
+    }
+    root.addEventListener('click', finish);
+    root.addEventListener('touchstart', finish, { passive: true });
+
+    function frame(ts) {
+      if (closed) return;
+      if (!lastTs) lastTs = ts;
+      var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts; t += dt;
+      var p = clamp01(t / DURATION);
+
+      if (ctx && cv) {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        for (var k = 0; k < dust.length; k++) {
+          var d = dust[k];
+          d.y = (d.y + d.vy * dt + 1) % 1;
+          var al = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 3 + d.ph));
+          ctx.fillStyle = d.gold ? ('rgba(245,197,66,' + al.toFixed(2) + ')') : ('rgba(45,212,133,' + al.toFixed(2) + ')');
+          ctx.beginPath(); ctx.arc(d.x * cv.width, d.y * cv.height, d.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      var p1 = easeOutCubic(seg(p, 0.0, 0.28));
+      var p2 = easeOutCubic(seg(p, 0.14, 0.50));
+      var p3 = easeOutBack(seg(p, 0.32, 0.62));
+      var p4 = easeOutBack(seg(p, 0.42, 0.70));
+
+      for (var di = 0; di < draws.length; di++) draws[di].setAttribute('stroke-dashoffset', ((1 - p1) * 100).toFixed(2));
+      for (var ai = 0; ai < arcs.length; ai++) arcs[ai].setAttribute('stroke-dashoffset', ((1 - p2) * 100).toFixed(2));
+      if (L1) { L1.setAttribute('opacity', p1.toFixed(3)); L1.setAttribute('transform', 'scale(' + (0.86 + 0.14 * p1).toFixed(4) + ')'); }
+      if (L2) L2.setAttribute('opacity', p2.toFixed(3));
+      if (sweep) sweep.setAttribute('transform', 'rotate(' + (-75 * (1 - easeOutCubic(seg(p, 0.18, 0.74)))).toFixed(2) + ')');
+      if (L3) { L3.setAttribute('opacity', clamp01(p3).toFixed(3)); L3.setAttribute('transform', 'scale(' + (0.7 + 0.3 * p3).toFixed(4) + ')'); }
+      if (pulse) { var pr = 12 + (seg(p, 0.44, 0.92) * 28); pulse.setAttribute('r', pr.toFixed(1)); pulse.setAttribute('opacity', Math.max(0, 0.8 - seg(p, 0.44, 0.92) * 0.8).toFixed(2)); }
+      if (L4) { L4.setAttribute('opacity', clamp01(p4).toFixed(3)); L4.setAttribute('transform', 'scale(' + (0.45 + 0.55 * p4).toFixed(4) + ')'); }
+      if (sheen) {
+        var sp = seg(p, 0.58, 0.92);
+        if (sp > 0 && sp < 1) {
+          sheen.setAttribute('x', (-380 + easeInOutQuart(sp) * 760).toFixed(1));
+          sheen.setAttribute('opacity', (Math.sin(sp * Math.PI) * 0.68).toFixed(3));
+        } else sheen.setAttribute('opacity', '0');
+      }
+      if (p > 0.28 && !titleIn && tBlk) { titleIn = true; tBlk.classList.add('is-in'); }
+      if (pBar) pBar.style.transform = 'scaleX(' + easeOutCubic(seg(p, 0.25, 0.90)).toFixed(3) + ')';
+
+      if (t >= DURATION + 0.15) { finish(); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ===== 2. RICH 60 FPS GREEN LAND TOPOGRAPHIC + RADAR + FLOATING PARTICLES CANVAS ===== */
+  function startBackgroundRadar() {
+    var cv = $('bg-radar-canvas');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    if (!ctx) return;
+
+    var w = 640, h = 480;
+    var blips = [];
+    for (var i = 0; i < 28; i++) {
+      blips.push({
+        x: Math.random(), y: Math.random(),
+        r: 1.5 + Math.random() * 2.4,
+        vy: -0.008 - Math.random() * 0.012,
+        ph: Math.random() * 6.28,
+        gold: i % 3 === 0
+      });
+    }
+
+    function resize() {
+      w = cv.width = Math.max(320, global.innerWidth || 640);
+      h = cv.height = Math.max(320, global.innerHeight || 480);
+    }
+    resize();
+    global.addEventListener('resize', resize);
+
+    var t = 0, lastTs = 0;
+    function frame(ts) {
+      if (!lastTs) lastTs = ts;
+      var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts; t += dt;
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Tactical coordinate grid
+      ctx.strokeStyle = 'rgba(45, 212, 133, 0.042)';
+      ctx.lineWidth = 1;
+      var step = 58;
+      ctx.beginPath();
+      for (var gx = 0; gx < w; gx += step) { ctx.moveTo(gx, 0); ctx.lineTo(gx, h); }
+      for (var gy = 0; gy < h; gy += step) { ctx.moveTo(0, gy); ctx.lineTo(w, gy); }
+      ctx.stroke();
+
+      // 2. Flowing Green Land Topographic Contour Waves
+      for (var wi = 0; wi < 4; wi++) {
+        ctx.strokeStyle = wi % 2 === 0 ? 'rgba(45, 212, 133, 0.075)' : 'rgba(245, 197, 66, 0.05)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        var baseY = h * (0.24 + wi * 0.21);
+        for (var x = 0; x <= w; x += 28) {
+          var y = baseY + Math.sin(x * 0.007 + t * 0.45 + wi * 1.4) * 26 + Math.cos(x * 0.013 - t * 0.3 + wi) * 12;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // 3. Large Radar Rings + Rotating Sweep
+      var cx = w * 0.5, cy = Math.min(h * 0.32, 260);
+      var maxR = Math.min(w, h) * 0.65;
+      ctx.strokeStyle = 'rgba(45, 212, 133, 0.075)';
+      ctx.lineWidth = 1.2;
+      for (var rI = 1; rI <= 4; rI++) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, (maxR * rI) / 4, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      var sweepAng = t * 0.38;
+      ctx.fillStyle = 'rgba(45, 212, 133, 0.048)';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, maxR, sweepAng - 0.42, sweepAng);
+      ctx.closePath();
+      ctx.fill();
+
+      // 4. Drifting Golden & Emerald Particles
+      for (var bi = 0; bi < blips.length; bi++) {
+        var b = blips[bi];
+        b.y = (b.y + b.vy * dt + 1) % 1;
+        var alpha = 0.18 + 0.52 * (0.5 + 0.5 * Math.sin(t * 2.2 + b.ph));
+        ctx.fillStyle = b.gold
+          ? ('rgba(245, 197, 66, ' + alpha.toFixed(2) + ')')
+          : ('rgba(45, 212, 133, ' + alpha.toFixed(2) + ')');
+        ctx.beginPath();
+        ctx.arc(b.x * w, b.y * h, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ===== 3. SCROLL REVEAL OBSERVER ===== */
+  function initScrollReveal() {
+    var els = document.querySelectorAll('.reveal-el');
+    if (!('IntersectionObserver' in global)) {
+      for (var i = 0; i < els.length; i++) els[i].classList.add('is-visible');
+      return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        if (ent.isIntersecting) {
+          ent.target.classList.add('is-visible');
+          obs.unobserve(ent.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    for (var j = 0; j < els.length; j++) obs.observe(els[j]);
+  }
+
+  /* ===== 4. LIVE FIREBASE SYNC ===== */
   function renderFeatures(is16) {
     var box = $('features-grid');
     if (!box) return;
     var list = is16 ? FEATURES_16 : FEATURES_15;
     if ($('features-sec-title')) {
-      $('features-sec-title').textContent = is16 ? '👑 أبرز إضافات إصدار «ملحمة بلاد الصدع»' : '⚔ أبرز مميزات سيادة الأرض';
+      $('features-sec-title').textContent = is16 ? '👑 أبرز إضافات «ملحمة بلاد الصدع»' : '⚔ أبرز مميزات سيادة الأرض';
     }
     box.innerHTML = '';
     list.forEach(function (f) {
@@ -100,18 +305,17 @@
     var preview16 = false;
     try { preview16 = (new URLSearchParams(global.location.search).get('preview') === '16'); } catch (e) {}
 
-    // Never leak 17 on public portal even if tested internally — cap public showcase at 16.0 unless specifically labeled
     var rawVer = String(c.latestVersion || '').trim();
     var maj = parseVerMajor(rawVer);
     var showVer = preview16 ? '16.0' : (rawVer || '15.0');
     var is16Mode = preview16 || (maj >= 16);
 
-    if ($('hdr-ver-pill')) $('hdr-ver-pill').textContent = 'الإصدار ' + showVer;
+    if ($('hdr-ver-pill')) $('hdr-ver-pill').textContent = 'v' + showVer;
     if ($('stat-live-version')) $('stat-live-version').textContent = showVer;
     if ($('dl-btn-title')) $('dl-btn-title').textContent = 'تحميل سيادة الأرض ' + showVer + ' (APK مباشر)';
 
     if (is16Mode) {
-      if ($('hero-edition-badge')) $('hero-edition-badge').textContent = '👑 التحديث الأضخم: ملحمة بلاد الصدع — جاهز للتحميل الآن';
+      if ($('hero-edition-badge')) $('hero-edition-badge').textContent = '👑 التحديث الأضخم: ملحمة بلاد الصدع — متاح الآن';
       if ($('hero-title')) $('hero-title').innerHTML = 'انطلق في <span class="gold-txt">ملحمة بلاد الصدع</span> وفرض سيادتك على الأرض';
       if ($('hero-subtitle')) $('hero-subtitle').textContent = 'طور قصة كامل من 5 فصول و12 خريطة مستقلة بسطح مكتب القائد (واتساب القرارات • فيسبوك • الملفات السرية) و11 شارة موشن جرافيك 60 FPS — بالإضافة للأونلاين 1v1 والكتائب والصمود!';
     }
@@ -126,7 +330,7 @@
       var isDirectApk = /\.apk(\?|$)/i.test(dlUrl) || dlUrl.indexOf('github.com') >= 0;
       $('dl-btn-sub').textContent = isDirectApk
         ? 'رابط تحميل مباشر وسريع (GitHub Releases) • أندرويد مجاناً'
-        : 'مجانية بالكامل • أندرويد • تعمل أوفلاين وأونلاين';
+        : 'مجانية بالكامل • أندرويد • أوفلاين + أونلاين';
     }
 
     if (c.updateMessage && $('update-note-strip')) {
@@ -141,20 +345,13 @@
   }
 
   function loadLiveStatsAndAnnouncements() {
-    // 1. App Control (Update URL, Version, Maintenance, Social Links)
-    fbGet('/config/app_control', 7000).then(function (ctl) {
-      applyAppControl(ctl);
-    }).catch(function () {
-      applyAppControl(null);
-    });
+    fbGet('/config/app_control', 7000).then(applyAppControl).catch(function () { applyAppControl(null); });
 
-    // 2. Fast Total Registered Players Count (?shallow=true fetches keys only!)
     fbGet('/players.json?shallow=true', 7500).then(function (keysObj) {
       var total = (keysObj && typeof keysObj === 'object') ? Object.keys(keysObj).length : 0;
       if (total > 0) animateNumber($('stat-total-players'), total);
     }).catch(function () {});
 
-    // 3. Live Online Players Count (active within last 2.5 minutes)
     fbGet('/public_profiles', 8500).then(function (pubs) {
       if (!pubs || typeof pubs !== 'object') return;
       var now = Date.now(), onlineCnt = 0;
@@ -166,7 +363,6 @@
       animateNumber($('stat-online-now'), onlineCnt);
     }).catch(function () {});
 
-    // 4. Latest Official Active Announcement
     fbGet('/announcements', 8000).then(function (annMap) {
       if (!annMap || typeof annMap !== 'object') return;
       var arr = [];
@@ -190,90 +386,27 @@
     }).catch(function () {});
   }
 
-  /* ===== 60 FPS Green Land Topographic & Tactical Radar Sweep Canvas ===== */
-  function startBackgroundRadar() {
-    var cv = $('bg-radar-canvas');
-    if (!cv) return;
-    var ctx = cv.getContext('2d');
-    if (!ctx) return;
-
-    var w = 640, h = 480;
-    var blips = [];
-    for (var i = 0; i < 18; i++) {
-      blips.push({
-        x: Math.random(), y: Math.random(),
-        r: 1.8 + Math.random() * 2.4,
-        ph: Math.random() * 6.28,
-        gold: i % 3 === 0
-      });
-    }
-
-    function resize() {
-      w = cv.width = Math.max(320, global.innerWidth || 640);
-      h = cv.height = Math.max(320, global.innerHeight || 480);
-    }
-    resize();
-    global.addEventListener('resize', resize);
-
-    var t = 0, lastTs = 0;
-    function frame(ts) {
-      if (!lastTs) lastTs = ts;
-      var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
-      lastTs = ts;
-      t += dt;
-
-      ctx.clearRect(0, 0, w, h);
-
-      // Subtle tactical grid
-      ctx.strokeStyle = 'rgba(45, 212, 133, 0.045)';
-      ctx.lineWidth = 1;
-      var step = 64;
-      ctx.beginPath();
-      for (var gx = 0; gx < w; gx += step) { ctx.moveTo(gx, 0); ctx.lineTo(gx, h); }
-      for (var gy = 0; gy < h; gy += step) { ctx.moveTo(0, gy); ctx.lineTo(w, gy); }
-      ctx.stroke();
-
-      // Concentric Green Land radar rings centered near hero
-      var cx = w * 0.5, cy = Math.min(h * 0.34, 280);
-      var maxR = Math.min(w, h) * 0.62;
-      ctx.strokeStyle = 'rgba(45, 212, 133, 0.08)';
-      for (var rI = 1; rI <= 4; rI++) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, (maxR * rI) / 4, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // Rotating radar sweep sector
-      var sweepAng = t * 0.42;
-      ctx.fillStyle = 'rgba(45, 212, 133, 0.055)';
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, maxR, sweepAng - 0.38, sweepAng);
-      ctx.closePath();
-      ctx.fill();
-
-      // Gentle glowing tactical nodes
-      for (var bi = 0; bi < blips.length; bi++) {
-        var b = blips[bi];
-        var alpha = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * 2.1 + b.ph));
-        ctx.fillStyle = b.gold
-          ? ('rgba(245, 197, 66, ' + alpha.toFixed(2) + ')')
-          : ('rgba(45, 212, 133, ' + alpha.toFixed(2) + ')');
-        ctx.beginPath();
-        ctx.arc(b.x * w, b.y * h, b.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
   function boot() {
     renderFeatures(false);
     applySocialLinks(DEFAULT_SOCIAL);
+    runPortalSplash();
     startBackgroundRadar();
+    initScrollReveal();
     loadLiveStatsAndAnnouncements();
+
+    var shareBtn = $('btn-copy-portal-link');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        var url = global.location.href.split('?')[0];
+        if (navigator.share) {
+          navigator.share({ title: 'سيادة الأرض | Terra Command', text: 'حمّل لعبة الاستراتيجية العربية سيادة الأرض مباشرةً!', url: url }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { showToast('🔗 تم نسخ رابط الموقع الرسمي للمشاركة!'); }).catch(function () { showToast(url); });
+        } else {
+          showToast('🔗 الرابط: ' + url);
+        }
+      });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
