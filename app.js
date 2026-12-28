@@ -302,6 +302,95 @@
   }
 
 
+
+  /* ===== v5.0: Silent Atomic Visitor & Download Analytics (/config/portal_stats) ===== */
+  var PORTAL_VISIT_LOGGED = false;
+  var PORTAL_UID_KEY = 'siyadat_portal_uid_v1';
+  var PORTAL_DAY_KEY = 'siyadat_portal_day_v1';
+  var PORTAL_THROTTLE_KEY = 'siyadat_portal_last_hit_v1';
+
+  function getTodayKeyUtc3() {
+    // Use local date YYYY-MM-DD cleanly
+    var d = new Date();
+    function p2(n) { return n < 10 ? ('0' + n) : String(n); }
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  }
+
+  function fbPatchSilent(path, bodyObj) {
+    try {
+      fetch(DB_URL + path + '.json', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function trackPortalVisitOnce(isLocked) {
+    if (PORTAL_VISIT_LOGGED) return;
+    PORTAL_VISIT_LOGGED = true;
+
+    // 60-second anti-refresh throttle per browser session so quick reloads don't inflate numbers
+    var now = Date.now();
+    try {
+      var prevHit = Number(sessionStorage.getItem(PORTAL_THROTTLE_KEY) || '0');
+      if (prevHit > 0 && (now - prevHit) < 60000) return;
+      sessionStorage.setItem(PORTAL_THROTTLE_KEY, String(now));
+    } catch (e) {}
+
+    var today = getTodayKeyUtc3();
+    var isLifetimeUnique = false;
+    var isDailyUnique = false;
+    try {
+      if (!localStorage.getItem(PORTAL_UID_KEY)) {
+        localStorage.setItem(PORTAL_UID_KEY, 'v_' + now.toString(36));
+        isLifetimeUnique = true;
+      }
+      if (localStorage.getItem(PORTAL_DAY_KEY) !== today) {
+        localStorage.setItem(PORTAL_DAY_KEY, today);
+        isDailyUnique = true;
+      }
+    } catch (e) {}
+
+    var inc1 = { '.sv': { increment: 1 } };
+    var rootPatch = {
+      totalVisits: inc1,
+      lastVisitAt: { '.sv': 'timestamp' }
+    };
+    var dayPatch = {
+      visits: inc1
+    };
+    if (isLifetimeUnique) rootPatch.uniqueVisitors = inc1;
+    if (isDailyUnique) dayPatch.unique = inc1;
+    if (isLocked) {
+      rootPatch.lockedVisits = inc1;
+      dayPatch.lockedVisits = inc1;
+    }
+
+    fbPatchSilent('/config/portal_stats', rootPatch);
+    fbPatchSilent('/config/portal_stats/daily/' + today, dayPatch);
+  }
+
+  function trackPortalClick(kind) {
+    var today = getTodayKeyUtc3();
+    var inc1 = { '.sv': { increment: 1 } };
+    var rootPatch = { lastClickAt: { '.sv': 'timestamp' } };
+    var dayPatch = {};
+    if (kind === 'apk') {
+      rootPatch.apkClicks = inc1;
+      dayPatch.apkClicks = inc1;
+    } else if (kind === 'tg') {
+      rootPatch.tgClicks = inc1;
+      dayPatch.tgClicks = inc1;
+    } else {
+      rootPatch.socialClicks = inc1;
+      dayPatch.socialClicks = inc1;
+    }
+    fbPatchSilent('/config/portal_stats', rootPatch);
+    fbPatchSilent('/config/portal_stats/daily/' + today, dayPatch);
+  }
+
   /* ===== v4.0: Portal Protection Layer + Charming Swinging Closed Sign + Live Countdown ===== */
   var lockCountdownTimer = null;
 
@@ -394,7 +483,9 @@
 
   function applyAppControl(ctl) {
     var c = (ctl && typeof ctl === 'object') ? ctl : {};
-    if (applyPortalLockState(c)) return;
+    var lockedNow = applyPortalLockState(c);
+    trackPortalVisitOnce(lockedNow);
+    if (lockedNow) return;
     var preview16 = false;
     try { preview16 = (new URLSearchParams(global.location.search).get('preview') === '16'); } catch (e) {}
 
@@ -510,6 +601,20 @@
         });
       });
     }
+    if ($('btn-primary-download')) {
+      $('btn-primary-download').addEventListener('click', function () {
+        if (document.body.classList.contains('is-portal-locked')) return;
+        trackPortalClick('apk');
+      });
+    }
+    if ($('btn-backup-telegram')) {
+      $('btn-backup-telegram').addEventListener('click', function () {
+        trackPortalClick('tg');
+      });
+    }
+    ['soc-link-tg', 'soc-link-fb', 'soc-link-ig', 'lsoc-tg', 'lsoc-fb', 'lsoc-ig'].forEach(function (sid) {
+      if ($(sid)) $(sid).addEventListener('click', function () { trackPortalClick('social'); });
+    });
     var shareBtn = $('btn-copy-portal-link');
     if (shareBtn) {
       shareBtn.addEventListener('click', function () {
