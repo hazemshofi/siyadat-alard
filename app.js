@@ -37,13 +37,30 @@
     instagram: DEFAULT_SOCIAL.instagram
   };
 
-  /* ===== v6.1: SECRET OWNER LOCK BYPASS (100% Local Session — Never Unlocks Publicly!) ===== */
+  /* ===== v6.2: BULLETPROOF SECRET OWNER LOCK BYPASS (Memory + SessionStorage + Built-in Modal) ===== */
   var OWNER_BYPASS_KEY = 'siyadat_owner_bypass_v1';
   var OWNER_BYPASS_HASH = '53df994d';
+  var ownerBypassMem = false;
   var lastControlSnapshot = null;
 
+  function normalizeSecretInput(str) {
+    var s = String(str || '');
+    var arDigits = '٠١٢٣٤٥٦٧٨٩';
+    var faDigits = '۰۱۲۳۴۵۶۷۸۹';
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      var ai = arDigits.indexOf(ch);
+      if (ai >= 0) { out += String(ai); continue; }
+      var fi = faDigits.indexOf(ch);
+      if (fi >= 0) { out += String(fi); continue; }
+      out += ch;
+    }
+    return out.replace(/\s+/g, '').toLowerCase();
+  }
+
   function hashSecret(str) {
-    var s = 'SDR_BYPASS::' + String(str || '').trim().toLowerCase() + '::2026';
+    var s = 'SDR_BYPASS::' + normalizeSecretInput(str) + '::2026';
     var h = 5381;
     for (var i = 0; i < s.length; i++) {
       h = (((h << 5) + h) + s.charCodeAt(i)) | 0;
@@ -52,32 +69,64 @@
   }
 
   function isOwnerBypassActive() {
-    try { return sessionStorage.getItem(OWNER_BYPASS_KEY) === '1'; }
-    catch (e) { return false; }
+    if (ownerBypassMem) return true;
+    try {
+      if (sessionStorage.getItem(OWNER_BYPASS_KEY) === '1') {
+        ownerBypassMem = true;
+        return true;
+      }
+    } catch (e) {}
+    return false;
   }
 
   function setOwnerBypassActive(on) {
+    ownerBypassMem = !!on;
     try {
       if (on) sessionStorage.setItem(OWNER_BYPASS_KEY, '1');
       else sessionStorage.removeItem(OWNER_BYPASS_KEY);
     } catch (e) {}
   }
 
-  function checkUrlSecretUnlock() {
+  function extractSecretFromUrl() {
+    var key = '';
+    // 1. Check query string (?unlock=... or ?key=...)
     try {
       var sp = new URLSearchParams(global.location.search);
-      var key = sp.get('unlock') || sp.get('key') || '';
+      key = sp.get('unlock') || sp.get('key') || '';
+    } catch (e) {
+      var m = String(global.location.search || '').match(/[?&](?:unlock|key)=([^&]+)/i);
+      if (m && m[1]) key = decodeURIComponent(m[1]);
+    }
+    // 2. Fallback: Check URL hash (#unlock=... or #key=...)
+    if (!key) {
+      var hm = String(global.location.hash || '').match(/(?:unlock|key)=([^&]+)/i);
+      if (hm && hm[1]) {
+        try { key = decodeURIComponent(hm[1]); } catch (e2) { key = hm[1]; }
+      }
+    }
+    return key;
+  }
+
+  function checkUrlSecretUnlock() {
+    try {
+      var key = extractSecretFromUrl();
       if (!key) return false;
       var ok = (hashSecret(key) === OWNER_BYPASS_HASH);
       if (ok) setOwnerBypassActive(true);
+
       // Clean secret parameter from URL bar immediately so it cannot be shared accidentally
-      sp.delete('unlock');
-      sp.delete('key');
-      var qs = sp.toString();
-      var cleanUrl = global.location.pathname + (qs ? ('?' + qs) : '') + (global.location.hash || '');
-      if (global.history && global.history.replaceState) {
-        global.history.replaceState(null, '', cleanUrl);
-      }
+      try {
+        var sp = new URLSearchParams(global.location.search);
+        sp.delete('unlock');
+        sp.delete('key');
+        var qs = sp.toString();
+        var hashClean = String(global.location.hash || '');
+        if (/unlock=|key=/i.test(hashClean)) hashClean = '';
+        var cleanUrl = global.location.pathname + (qs ? ('?' + qs) : '') + hashClean;
+        if (global.history && global.history.replaceState) {
+          global.history.replaceState(null, '', cleanUrl);
+        }
+      } catch (e2) {}
       return ok;
     } catch (e) {
       return false;
@@ -112,30 +161,73 @@
     }
   }
 
+  function openSecretUnlockModal() {
+    var modal = $('owner-unlock-modal');
+    var inp = $('owner-unlock-input');
+    if (!modal || !inp) return;
+    inp.value = '';
+    modal.classList.remove('hidden');
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  }
+
+  function closeSecretUnlockModal() {
+    var modal = $('owner-unlock-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
   function initSecretLogoTapUnlock() {
-    var logo = document.querySelector('#portal-lock-screen .sign-logo-img');
-    if (!logo) return;
-    var tapCount = 0;
-    var tapTimer = null;
-    logo.addEventListener('click', function (ev) {
-      ev.stopPropagation();
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(function () { tapCount = 0; }, 3500);
-      if (tapCount >= 7) {
-        tapCount = 0;
-        clearTimeout(tapTimer);
-        var entered = global.prompt('🔐 رمز المعاينة السرية للقيادة:');
-        if (entered === null) return;
+    var modal = $('owner-unlock-modal');
+    var form  = $('owner-unlock-form');
+    var inp   = $('owner-unlock-input');
+    var cancelBtn = $('owner-unlock-cancel');
+
+    if (cancelBtn) cancelBtn.addEventListener('click', closeSecretUnlockModal);
+    if (modal) {
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closeSecretUnlockModal();
+      });
+    }
+    if (form && inp) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var entered = inp.value;
+        if (!entered.trim()) {
+          showToast('⚠ اكتب الرمز السري أولاً.');
+          return;
+        }
         if (hashSecret(entered) === OWNER_BYPASS_HASH) {
+          closeSecretUnlockModal();
           setOwnerBypassActive(true);
           applyAppControl(lastControlSnapshot);
           showToast('🔓 تم فتح المعاينة السرية لك فقط — الموقع ما زال مغلقاً للعامة!');
         } else {
-          showToast('❌ الرمز غير صحيح.');
+          showToast('❌ الرمز غير صحيح — تأكد من كتابته بالإنجليزية بدون أخطاء.');
+          inp.select();
         }
-      }
-    });
+      });
+    }
+
+    // 5 taps on either the brand/logo row OR the lock title opens the built-in modal reliably
+    var targets = [
+      document.querySelector('#portal-lock-screen .sign-logo-row'),
+      $('lock-sign-title')
+    ];
+    var tapCount = 0;
+    var tapTimer = null;
+    for (var ti = 0; ti < targets.length; ti++) {
+      if (!targets[ti]) continue;
+      targets[ti].addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        tapCount++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(function () { tapCount = 0; }, 4500);
+        if (tapCount >= 5) {
+          tapCount = 0;
+          clearTimeout(tapTimer);
+          openSecretUnlockModal();
+        }
+      });
+    }
   }
 
   function $(id) { return document.getElementById(id); }

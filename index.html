@@ -11,7 +11,7 @@
   <meta property="og:title" content="سيادة الأرض | Terra Command — التحميل الرسمي المباشر">
   <meta property="og:description" content="ابنِ دولتك، قُد جيوشك، وافرض سيادتك على الأرض — تحميل مباشر APK لأجهزة أندرويد.">
   <meta property="og:image" content="./logo.png">
-  <link rel="stylesheet" href="./style.css?v=7">
+  <link rel="stylesheet" href="./style.css?v=8">
 </head>
 <body>
   <!-- CINEMATIC 60 FPS OFFICIAL LOGO INTRO SPLASH (Tap anywhere to skip) -->
@@ -581,7 +581,20 @@
   </main>
 
   <button id="btn-scroll-top" class="scroll-top-btn hidden" type="button" aria-label="العودة للأعلى">⬆</button>
+  <!-- v6.2: Built-in Secret Owner Unlock Modal (Works in 100% of Mobile & In-App Browsers) -->
+  <div id="owner-unlock-modal" class="owner-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="المعاينة السرية">
+    <form id="owner-unlock-form" class="owner-modal-box" novalidate>
+      <div class="owner-modal-title">🔐 المعاينة السرية للقيادة</div>
+      <p class="owner-modal-desc">أدخل الرمز السري لفتح الموقع لك وحدك — سيبقى مغلقاً 100% أمام العامة.</p>
+      <input id="owner-unlock-input" class="portal-input" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="أدخل الرمز السري...">
+      <div class="owner-modal-actions">
+        <button type="submit" class="btn btn-cid-primary">🔓 فتح المعاينة</button>
+        <button type="button" id="owner-unlock-cancel" class="btn btn-cid-ghost">إلغاء</button>
+      </div>
+    </form>
+  </div>
+
   <div id="portal-toast" class="portal-toast hidden"></div>
-  <script src="./app.js?v=7"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>
