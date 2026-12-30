@@ -9,9 +9,9 @@
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
   <meta property="og:title" content="سيادة الأرض | Terra Command — التحميل الرسمي المباشر">
-  <meta property="og:description" content="ابنِ دولتك، قُد جيوشك، وفرض سيادتك على الأرض — تحميل مباشر APK لأجهزة أندرويد.">
+  <meta property="og:description" content="ابنِ دولتك، قُد جيوشك، وافرض سيادتك على الأرض — تحميل مباشر APK لأجهزة أندرويد.">
   <meta property="og:image" content="./logo.png">
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=7">
 </head>
 <body>
   <!-- CINEMATIC 60 FPS OFFICIAL LOGO INTRO SPLASH (Tap anywhere to skip) -->
@@ -84,19 +84,15 @@
     </div>
   </div>
 
-  <!-- 60 FPS Green Land Topographic, Grid, Radar & Floating Gold Particles Canvas -->
+  <!-- 60 FPS Green Land Topographic, Grid, Radar, Sonar Targets & Floating Gold Particles Canvas -->
   <canvas id="bg-radar-canvas" class="bg-radar-canvas" aria-hidden="true"></canvas>
-
 
   <!-- v4.0 PROTECTION LAYER: CHARMING SWINGING "CLOSED SHOP" SIGN OVERLAY (Controlled Live from Siyadat Store!) -->
   <section id="portal-lock-screen" class="portal-lock-screen hidden" aria-live="polite">
     <div class="lock-shutter-awning" aria-hidden="true"></div>
     <div class="lock-stage">
-      <!-- Swinging Shop Sign Assembly (Pivots Smoothly from Top Golden Nail!) -->
       <div id="swinging-sign-rig" class="swinging-sign-rig" title="اضغط لهزّ اللوحة!">
-        <!-- Brass Mounting Nail -->
         <div class="sign-nail" aria-hidden="true"></div>
-        <!-- Dual Golden Hanging Ropes SVG -->
         <svg class="sign-ropes-svg" viewBox="0 0 320 66" width="320" height="66" aria-hidden="true">
           <defs>
             <linearGradient id="ropeG" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -110,7 +106,6 @@
           <circle cx="274" cy="61" r="5" fill="#0d1e2e" stroke="#f5c542" stroke-width="2.4"/>
         </svg>
 
-        <!-- Charming Hanging Plaque Board -->
         <div class="sign-board">
           <div class="sign-board-inner">
             <div class="sign-ribbon-top">
@@ -137,7 +132,6 @@
               نستعد حالياً لإطلاق التحديث المنتظر — ترقّبوا الافتتاح في الموعد الموعود!
             </div>
 
-            <!-- Optional Promised Date Label & Live Countdown -->
             <div id="lock-reopen-wrap" class="lock-reopen-wrap hidden">
               <div id="lock-reopen-label" class="lock-reopen-label"></div>
               <div id="lock-countdown-grid" class="lock-countdown-grid hidden" dir="ltr">
@@ -151,7 +145,6 @@
         </div>
       </div>
 
-      <!-- Fixed Action & Official Social Pages Strip Underneath (Easy to Tap!) -->
       <div class="lock-bottom-panel">
         <div class="lock-bottom-note">🌐 تابع صفحاتنا الرسمية لتصلك لحظة فتح الموقع والإطلاق فور إعلانها:</div>
         <div class="lock-social-row">
@@ -166,6 +159,7 @@
 
   <!-- STICKY LUXURY COMMAND NAVIGATION HEADER -->
   <header class="sticky-nav">
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
     <div class="sticky-nav-inner">
       <a href="#top" class="brand-lockup">
         <div class="header-logo-frame">
@@ -178,14 +172,15 @@
       </a>
 
       <nav class="quick-nav-links" aria-label="التنقل السريع">
-        <a href="#download-zone" class="qnav-pill is-gold">⬇ التحميل</a>
-        <a href="#features-zone" class="qnav-pill">⚔ المميزات</a>
-        <a href="#install-zone" class="qnav-pill">📱 التثبيت</a>
-        <a href="#community-zone" class="qnav-pill">🌐 المجتمع</a>
+        <a href="#download-zone" class="qnav-pill is-gold" data-sec="download-zone">⬇ التحميل</a>
+        <a href="#features-zone" class="qnav-pill" data-sec="features-zone">⚔ المميزات</a>
+        <a href="#tactics-zone" class="qnav-pill" data-sec="tactics-zone">🎯 التكتيك</a>
+        <a href="#commander-card-zone" class="qnav-pill" data-sec="commander-card-zone">🪪 بطاقة القائد</a>
+        <a href="#feedback-zone" class="qnav-pill" data-sec="feedback-zone">🛠 البلاغات</a>
       </nav>
 
       <div class="header-ver-wrap">
-        <span id="hdr-ver-pill" class="chip gold">v15.0</span>
+        <span id="hdr-ver-pill" class="chip gold" dir="ltr">v15.0</span>
         <span class="chip emerald"><span class="live-dot"></span> حيّ</span>
       </div>
     </div>
@@ -206,8 +201,9 @@
       <span class="hud-corner c-tl"></span><span class="hud-corner c-tr"></span>
       <span class="hud-corner c-bl"></span><span class="hud-corner c-br"></span>
       <div class="hero-top-shimmer"></div>
+      <div class="hero-scan-beam" aria-hidden="true"></div>
 
-      <!-- LIVING ANIMATED OFFICIAL RADAR EMBLEM CENTERPIECE (Exact 156763.png Vector + Continuous 60 FPS Motion!) -->
+      <!-- LIVING ANIMATED OFFICIAL RADAR EMBLEM CENTERPIECE -->
       <div class="hero-emblem-stage" aria-label="الشعار الرسمي المتحرك لسيادة الأرض">
         <div class="hero-halo-pulse"></div>
         <div class="hero-orbit is-cw"></div>
@@ -233,19 +229,16 @@
           <g transform="translate(256 256)">
             <circle cx="0" cy="0" r="196" fill="#E8E4DA" stroke="#0C1720" stroke-width="12"/>
             <g><line x1="0.00" y1="-168.00" x2="0.00" y2="-190.00" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="30.74" y1="-174.31" x2="32.99" y2="-187.11" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="60.54" y1="-166.33" x2="64.98" y2="-178.54" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="84.00" y1="-145.49" x2="95.00" y2="-164.54" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="113.77" y1="-135.59" x2="122.13" y2="-145.55" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="135.59" y1="-113.77" x2="145.55" y2="-122.13" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="145.49" y1="-84.00" x2="164.54" y2="-95.00" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="166.33" y1="-60.54" x2="178.54" y2="-64.98" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="174.31" y1="-30.74" x2="187.11" y2="-32.99" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="168.00" y1="0.00" x2="190.00" y2="0.00" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="174.31" y1="30.74" x2="187.11" y2="32.99" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="166.33" y1="60.54" x2="178.54" y2="64.98" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="145.49" y1="84.00" x2="164.54" y2="95.00" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="135.59" y1="113.77" x2="145.55" y2="122.13" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="113.77" y1="135.59" x2="122.13" y2="145.55" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="84.00" y1="145.49" x2="95.00" y2="164.54" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="60.54" y1="166.33" x2="64.98" y2="178.54" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="30.74" y1="174.31" x2="32.99" y2="187.11" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="0.00" y1="168.00" x2="0.00" y2="190.00" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="-30.74" y1="174.31" x2="-32.99" y2="187.11" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-60.54" y1="166.33" x2="-64.98" y2="178.54" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-84.00" y1="145.49" x2="-95.00" y2="164.54" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="-113.77" y1="135.59" x2="-122.13" y2="145.55" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-135.59" y1="113.77" x2="-145.55" y2="122.13" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-145.49" y1="84.00" x2="-164.54" y2="95.00" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="-166.33" y1="60.54" x2="-178.54" y2="64.98" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-174.31" y1="30.74" x2="-187.11" y2="32.99" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-168.00" y1="0.00" x2="-190.00" y2="0.00" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="-174.31" y1="-30.74" x2="-187.11" y2="-32.99" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-166.33" y1="-60.54" x2="-178.54" y2="-64.98" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-145.49" y1="-84.00" x2="-164.54" y2="-95.00" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="-135.59" y1="-113.77" x2="-145.55" y2="-122.13" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-113.77" y1="-135.59" x2="-122.13" y2="-145.55" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-84.00" y1="-145.49" x2="-95.00" y2="-164.54" stroke="#C8A83B" stroke-width="4.5" stroke-linecap="round"/><line x1="-60.54" y1="-166.33" x2="-64.98" y2="-178.54" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/><line x1="-30.74" y1="-174.31" x2="-32.99" y2="-187.11" stroke="#0C1720" stroke-width="2.2" stroke-linecap="round"/></g>
-            <!-- Continuously Rotating Radar Sweep -->
             <g class="hero-sweep-rot">
               <path d="M 0 0 L 0 -190 A 190 190 0 0 1 155.64 -108.98 Z" fill="url(#hrSW)"/>
               <line x1="0" y1="0" x2="0" y2="-190" stroke="url(#hrGE)" stroke-width="3.4" opacity="0.92"/>
             </g>
-            <!-- Outer Gold-Emerald Telemetry Arcs -->
             <path d="M -139.57 -65.08 A 154 154 0 0 1 -16.10 -153.16" fill="none" stroke="url(#hrGE)" stroke-width="3.6" stroke-linecap="round"/>
             <path d="M 144.71 -52.67 A 154 154 0 0 1 110.78 106.98" fill="none" stroke="url(#hrGE)" stroke-width="3.6" stroke-linecap="round"/>
             <path d="M -32.02 150.63 A 154 154 0 0 1 -148.75 39.86" fill="none" stroke="url(#hrGE)" stroke-width="3.6" stroke-linecap="round"/>
             <path d="M 16.10 -153.16 A 154 154 0 0 1 114.44 -103.05" fill="none" stroke="url(#hrGE)" stroke-width="3.6" stroke-linecap="round"/>
             <circle cx="0" cy="0" r="102" fill="none" stroke="#0C1720" stroke-width="2.8"/>
             <circle cx="-88" cy="62" r="5.5" fill="#0C1720"/>
-            <!-- Breathing Target Lock Reticle + Sonar Ping -->
             <g class="hero-reticle-breath">
               <g fill="none" stroke="#0C1720" stroke-width="4.4" stroke-linecap="square" stroke-linejoin="miter">
                 <path d="M 0 -88 V -106 H 18"/><path d="M 70 -106 H 88 V -88"/>
@@ -254,13 +247,11 @@
             </g>
             <circle class="hero-sonar-ring" cx="44" cy="-62" r="12" fill="none" stroke="url(#hrGE)" stroke-width="2.6"/>
             <circle cx="44" cy="-62" r="10.5" fill="url(#hrGE)"/>
-            <!-- Pulsing Center Hexagon Core -->
             <circle cx="0" cy="0" r="52" fill="none" stroke="url(#hrGE)" stroke-width="2.6"/>
             <g class="hero-hex-pulse">
               <polygon points="0,-30 25.98,-15 25.98,15 0,30 -25.98,15 -25.98,-15" fill="#F8F6F0" stroke="url(#hrGE)" stroke-width="5.6" stroke-linejoin="round"/>
               <circle cx="0" cy="0" r="10.5" fill="url(#hrGE)"/>
             </g>
-            <!-- Periodic Luxury Diagonal Glass Sheen -->
             <g clip-path="url(#hrClp)" style="pointer-events:none;">
               <rect class="hero-sheen-sweep" x="-420" y="-320" width="90" height="640" fill="url(#hrSH)" transform="rotate(24)"/>
             </g>
@@ -273,23 +264,23 @@
         <span id="hero-edition-badge">البوابة الرسمية للتحميل المباشر • HAZEM STORE</span>
       </div>
 
-      <h1 id="hero-title" class="hero-title">ابنِ دولتك، قُد جيوشك، وفرض <span class="gold-txt">سيادتك على الأرض</span></h1>
+      <h1 id="hero-title" class="hero-title">ابنِ دولتك، قُد جيوشك، وافرض <span class="gold-txt">سيادتك على الأرض</span></h1>
       <p id="hero-subtitle" class="hero-subtitle">
         لعبة الاستراتيجية العسكرية العربية الأضخم على أندرويد — معارك برية وبحرية وجوية بسرعة 60 FPS، عالم مفتوح قارّي، كتائب، ومبارزات أونلاين 1v1!
       </p>
 
-      <!-- Compact 3-Column Horizontal Live HUD Stats (Fits Cleanly on Mobile Without Stacking!) -->
+      <!-- Compact 3-Column Horizontal Live HUD Stats -->
       <div class="live-stats-row">
         <div class="lstat-box">
-          <b id="stat-total-players">—</b>
+          <b id="stat-total-players" dir="ltr">—</b>
           <span>👥 قائد مسجّل</span>
         </div>
         <div class="lstat-box is-online">
-          <b id="stat-online-now">—</b>
+          <b id="stat-online-now" dir="ltr">—</b>
           <span>🟢 متصل الآن</span>
         </div>
         <div class="lstat-box is-ver">
-          <b id="stat-live-version">15.0</b>
+          <b id="stat-live-version" dir="ltr">15.0</b>
           <span>📦 أحدث إصدار</span>
         </div>
       </div>
@@ -312,7 +303,7 @@
         </div>
         <div class="dl-trust-bar">
           <span class="trust-pill">🛡 ملف APK رسمي وآمن</span>
-          <span class="trust-pill">⚡ أداء 60 FPS</span>
+          <span class="trust-pill">⚡ أداء <span dir="ltr">60 FPS</span></span>
           <span class="trust-pill">🚫 بدون إعلانات</span>
           <button id="btn-copy-portal-link" class="trust-pill is-share-btn" type="button">🔗 مشاركة رابط الموقع</button>
         </div>
@@ -325,7 +316,7 @@
         <h2>🌐 قنوات وصفحات سيادة الأرض الرسمية</h2>
         <span class="chip cyan">تواصل وأخبار حصرية</span>
       </div>
-      <div class="social-btns-grid">
+      <div class="social-btns-grid reveal-stagger">
         <a id="soc-link-tg" class="soc-btn is-tg" href="https://t.me/SiyadatAlArd" target="_blank" rel="noopener">
           <span class="soc-ico">✈</span>
           <div><strong>قناة تيليغرام الرسمية</strong><small dir="ltr">@SiyadatAlArd • التحديثات والملفات</small></div>
@@ -363,7 +354,129 @@
         <h2 id="features-sec-title">⚔ أبرز مميزات سيادة الأرض</h2>
         <span class="chip emerald">أرض خضراء • تكتيك حقيقي</span>
       </div>
-      <div id="features-grid" class="features-grid"></div>
+      <div id="features-grid" class="features-grid reveal-stagger"></div>
+    </section>
+
+    <!-- v6.0: Quick Tactical Field Manual (Interactive Accordions — Zero Spoilers!) -->
+    <section id="tactics-zone" class="portal-section reveal-el">
+      <div class="sec-head">
+        <h2>🎯 دليل القيادة السريع (بدون حرق)</h2>
+        <span class="chip gold">5 أسرار للانتصار</span>
+      </div>
+      <p class="sec-sub-note">القوة العشوائية لا تكفي في «سيادة الأرض» — اضغط على أي بطاقة لتعلّم التكتيك الميداني فوراً:</p>
+      <div id="tactics-accordion" class="tactics-list reveal-stagger">
+        <div class="tac-item is-open">
+          <button class="tac-trigger" type="button" aria-expanded="true">
+            <span class="tac-ico">🛡</span>
+            <span class="tac-title">كيف تكسر دروع الحصون (<span dir="ltr">-75%</span> ضرر)؟</span>
+            <span class="tac-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="tac-body">
+            <p>إذا رأيت حصناً محمياً بدرع طاقة سماوي، فلا تهدر جيشك في القصف المباشر! ابحث أولاً عن <strong>أبراج التشويش</strong> المرتبطة بالحصن ودمّرها بالمدرعات أو الأباتشي، وفوراً سينهار الدرع ويصبح الحصن مكشوفاً بالكامل.</p>
+          </div>
+        </div>
+
+        <div class="tac-item">
+          <button class="tac-trigger" type="button" aria-expanded="false">
+            <span class="tac-ico">🚇</span>
+            <span class="tac-title">الالتفاف بالأنفاق التكتيكية تحت الأرض والبحر</span>
+            <span class="tac-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="tac-body">
+            <p>عندما تكون الجسور مدمّرة أو تحت قصف بطاريات العدو، استخدم مهندسيك لحفر نفق بين نقطتي <strong>(أ)</strong> و<strong>(ب)</strong> — تعبر وحداتك داخل النفق بأمان <strong>100%</strong> لتضرب خطوط العدو من الخلف وتُفاجئ دفاعاته.</p>
+          </div>
+        </div>
+
+        <div class="tac-item">
+          <button class="tac-trigger" type="button" aria-expanded="false">
+            <span class="tac-ico">🎛</span>
+            <span class="tac-title">تخصيص الكتائب بالنوع (<span dir="ltr">1 / 2 / 3</span>)</span>
+            <span class="tac-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="tac-body">
+            <p>بدل تحريك الجيش كله ككتلة واحدة، خصّص كتيبة <strong>[1]</strong> للدبابات والمهندسين للاقتحام والإصلاح، وكتيبة <strong>[2]</strong> للأباتشي والمقاتلات لصيد الأهداف بعيدة المدى، فتتحكم في أكثر من جبهة بلمسة واحدة.</p>
+          </div>
+        </div>
+
+        <div class="tac-item">
+          <button class="tac-trigger" type="button" aria-expanded="false">
+            <span class="tac-ico">⚡</span>
+            <span class="tac-title">مناورة مدفع الأيون المداري (<span dir="ltr">4.5s</span>)</span>
+            <span class="tac-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="tac-body">
+            <p>عند سماع الإنذار المداري وظهور حلقة الاستهداف الحمراء، لديك <strong>4.5 ثوانٍ</strong> بالضبط! اسحب دبابات <strong>تيتان</strong> الثقيلة فوراً خارج الدائرة قبل وصول الصفر، ثم أعد الهجوم بينما يشحن العدو سلاحه.</p>
+          </div>
+        </div>
+
+        <div class="tac-item">
+          <button class="tac-trigger" type="button" aria-expanded="false">
+            <span class="tac-ico">💻</span>
+            <span class="tac-title">قرارات مكتب القائد والانهيار الواقعي للجيوش</span>
+            <span class="tac-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="tac-body">
+            <p>في <strong>SADAR-OS</strong> كل قرار تتخذه في واتساب العمليات يغيّر رصيد الشعبية والموارد وتفاعل الشارع في فيسبوك سادار. وفي الميدان، سقوط معسكر العدو يُسقط قواته وطيرانه واقعياً — لا وجود لوحدات خالدة بعد تدمير قاعدتها!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- v6.0: Interactive SADAR-OS Commander ID Card Generator (Canvas 2D — 1080x640 PNG) -->
+    <section id="commander-card-zone" class="portal-section reveal-el">
+      <div class="sec-head">
+        <h2>🪪 بطاقة القائد العسكرية — <span dir="ltr">SADAR-OS</span></h2>
+        <span class="chip emerald">مولّد هوية PNG فوري</span>
+      </div>
+      <p class="sec-sub-note">اصنع بطاقتك العسكرية الرسمية بختم «سيادة الأرض» واحفظها أو شاركها في الستوري والمجموعات:</p>
+
+      <div class="idcard-studio">
+        <div class="idcard-preview-box">
+          <canvas id="commander-id-canvas" width="1080" height="640" aria-label="معاينة بطاقة القائد العسكرية"></canvas>
+        </div>
+
+        <div class="idcard-controls">
+          <div class="idcard-inputs-row">
+            <div class="field-group">
+              <label for="cid-name">اسم القائد / اللقب الحركي</label>
+              <input id="cid-name" class="portal-input" type="text" maxlength="24" placeholder="مثال: الصقر الأسود أو حازم">
+            </div>
+            <div class="field-group">
+              <label for="cid-clan">الكتيبة أو الرمز (اختياري)</label>
+              <input id="cid-clan" class="portal-input" type="text" maxlength="16" placeholder="مثال: كتيبة الصدع">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>التخصص القتالي</label>
+            <div id="cid-branch-grid" class="chip-select-grid">
+              <button type="button" class="sel-chip is-active" data-branch="titan">🚜 مدرعات تيتان</button>
+              <button type="button" class="sel-chip" data-branch="tunnel">🚇 مهندس أنفاق</button>
+              <button type="button" class="sel-chip" data-branch="apache">🚁 سرب الأباتشي</button>
+              <button type="button" class="sel-chip" data-branch="intel">💻 استخبارات SADAR</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>الرتبة الميدانية</label>
+            <div id="cid-rank-grid" class="chip-select-grid">
+              <button type="button" class="sel-chip" data-rank="مقاتل ميداني">★ مقاتل ميداني</button>
+              <button type="button" class="sel-chip is-active" data-rank="قائد كتيبة">★★ قائد كتيبة</button>
+              <button type="button" class="sel-chip" data-rank="لواء تكتيكي">★★★ لواء تكتيكي</button>
+              <button type="button" class="sel-chip" data-rank="مارشال الصدع">★★★★ مارشال الصدع</button>
+            </div>
+          </div>
+
+          <div class="idcard-actions">
+            <button id="btn-cid-download" class="btn btn-cid-primary" type="button">
+              <span class="btn-shine"></span>
+              📥 تحميل البطاقة (PNG)
+            </button>
+            <button id="btn-cid-share" class="btn btn-cid-secondary" type="button">📤 مشاركة البطاقة</button>
+            <button id="btn-cid-reroll" class="btn btn-cid-ghost" type="button" title="تغيير الرقم التسلسلي">🎲 رقم جديد</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 3-Step Easy Android APK Installation Guide -->
@@ -372,7 +485,7 @@
         <h2>📱 طريقة التثبيت في 3 خطوات (30 ثانية)</h2>
         <span class="chip gold">دليل سريع</span>
       </div>
-      <div class="steps-grid">
+      <div class="steps-grid reveal-stagger">
         <div class="step-card">
           <div class="step-num">1</div>
           <strong>اضغط «تحميل APK مباشر»</strong>
@@ -388,6 +501,65 @@
           <strong>سجّل دخولك وابدأ القيادة!</strong>
           <p>أنشئ حسابك السيادي لحفظ تقدمك سحابياً، انضم لكتيبة، وشارك في المعارك والأحداث الرسمية.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- v6.0: Dual Bug Report & Feature Suggestion Portal (Firebase + Direct WhatsApp/Telegram) -->
+    <section id="feedback-zone" class="portal-section reveal-el">
+      <div class="sec-head">
+        <h2>🛠 بوابة البلاغات واقتراح الميزات</h2>
+        <span class="chip cyan">تصل للمطورين مباشرة</span>
+      </div>
+      <p class="sec-sub-note">واجهت خطأً داخل اللعبة أو لديك فكرة لتحديث قادم؟ أرسلها من هنا فتُحفظ فوراً في غرفة القيادة ويمكنك إرسال نسخة سريعة لواتساب أو تيليغرام:</p>
+
+      <form id="portal-report-form" class="report-form" novalidate>
+        <div class="report-type-switch" role="radiogroup" aria-label="نوع الرسالة">
+          <button type="button" class="rtype-btn is-active" data-rtype="bug" id="btn-rtype-bug">🐞 بلاغ خطأ تقني</button>
+          <button type="button" class="rtype-btn" data-rtype="idea" id="btn-rtype-idea">💡 اقتراح ميزة جديدة</button>
+        </div>
+
+        <div class="report-row-2">
+          <div class="field-group">
+            <label for="rep-mode">الطور أو القسم</label>
+            <select id="rep-mode" class="portal-input">
+              <option value="طور القصة (بلاد الصدع)">📖 طور القصة (بلاد الصدع)</option>
+              <option value="طور الصمود والموجات">🛡 طور الصمود والموجات</option>
+              <option value="الأونلاين 1v1 والكتائب">⚔ الأونلاين 1v1 والكتائب</option>
+              <option value="الأداء / التثبيت / عام">⚙ الأداء / التثبيت / عام</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="rep-player">اسمك في اللعبة (اختياري)</label>
+            <input id="rep-player" class="portal-input" type="text" maxlength="28" placeholder="اكتب اسمك أو حسابك">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="label-between">
+            <label for="rep-message">تفاصيل البلاغ أو الاقتراح</label>
+            <span id="rep-char-count" class="char-count" dir="ltr">0 / 400</span>
+          </div>
+          <textarea id="rep-message" class="portal-input portal-textarea" rows="3" maxlength="400" placeholder="اشرح الخطأ بوضوح (في أي مهمة أو موجة ظهر؟) أو اكتب اقتراحك بالتفصيل..."></textarea>
+        </div>
+
+        <button id="btn-rep-submit" class="btn btn-rep-submit" type="submit">
+          <span class="btn-shine"></span>
+          📡 إرسال لغرفة القيادة الآن
+        </button>
+      </form>
+
+      <!-- Post-Submit Confirmation Card with Instant WhatsApp & Telegram Handoff -->
+      <div id="rep-success-box" class="rep-success-box hidden" aria-live="polite">
+        <div class="rep-ok-head">
+          <span class="rep-ok-badge">✓ تم الحفظ بنجاح</span>
+          <strong id="rep-ref-code" dir="ltr">#REP-0000</strong>
+        </div>
+        <p class="rep-ok-msg">وصل تقريرك إلى قاعدة بيانات القيادة! هل ترغب أيضاً بإرسال نسخة فورية للمطورين عبر واتساب أو تيليغرام؟</p>
+        <div class="rep-handoff-row">
+          <a id="btn-rep-wa" class="btn btn-handoff-wa" href="https://wa.me/963993369150" target="_blank" rel="noopener">💬 إرسال نسخة لواتساب الطوارئ</a>
+          <button id="btn-rep-tg" class="btn btn-handoff-tg" type="button">✈ نسخ التقرير وفتح تيليغرام</button>
+        </div>
+        <button id="btn-rep-new" class="rep-reset-link" type="button">＋ إرسال بلاغ أو اقتراح آخر</button>
       </div>
     </section>
 
@@ -408,7 +580,8 @@
     </footer>
   </main>
 
+  <button id="btn-scroll-top" class="scroll-top-btn hidden" type="button" aria-label="العودة للأعلى">⬆</button>
   <div id="portal-toast" class="portal-toast hidden"></div>
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>
