@@ -1,0 +1,217 @@
+/*!
+ * =====================================================================
+ * سيادة الأرض | Terra Command — إضافات البوابة الرسمية (استوديو البطاقات + الدليل والأسئلة الشائعة)
+ * خفيفة 60 FPS ومتوافقة 100% مع التصميم الأصلي للموقع ونظام القفل
+ * =====================================================================
+ */
+
+.pext-sub-note {
+  margin: -4px 0 0;
+  font-size: 12px;
+  color: var(--muted, #94a3b8);
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* Commander ID Card Studio */
+.pext-cid-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pext-cid-frame {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(245, 197, 66, 0.72), rgba(45, 212, 133, 0.60));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
+}
+#portal-cid-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 13px;
+  background: #061320;
+}
+.pext-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+@media (max-width: 560px) {
+  .pext-grid-2 { grid-template-columns: 1fr; }
+}
+.pext-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pext-field label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fef08a;
+}
+.pext-input {
+  width: 100%;
+  background: #06111c;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+  padding: 10px 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.pext-input:focus {
+  border-color: #2dd485;
+}
+.pext-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+@media (min-width: 640px) {
+  .pext-chip-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.pext-sel-chip {
+  background: #081523;
+  border: 1.5px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  padding: 9px 8px;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.pext-sel-chip:active { transform: scale(0.95); }
+.pext-sel-chip.is-active {
+  background: linear-gradient(135deg, rgba(30, 168, 102, 0.28), rgba(245, 197, 66, 0.18));
+  border-color: #f5c542;
+  color: #fff;
+}
+.pext-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pext-btn-primary {
+  flex: 1.5;
+  min-width: 170px;
+  background: linear-gradient(135deg, #1ea866, #15803d 55%, #ca8a04);
+  border: 1.5px solid #fef08a;
+  color: #fff;
+  padding: 11px 14px;
+  font-size: 13px;
+}
+.pext-btn-secondary {
+  flex: 1;
+  min-width: 130px;
+  background: linear-gradient(135deg, #0369a1, #0284c7);
+  border: 1.5px solid rgba(125, 211, 252, 0.62);
+  color: #fff;
+  padding: 11px 12px;
+  font-size: 12.5px;
+}
+.pext-btn-ghost {
+  background: #0d1d2d;
+  border: 1.5px solid rgba(245, 197, 66, 0.42);
+  color: #fef08a;
+  padding: 11px 13px;
+  font-size: 12px;
+}
+
+/* Tactical Guide & FAQ Accordions */
+.pext-acc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pext-acc-item {
+  background: linear-gradient(160deg, #0d1f30, #07131f);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 13px;
+  overflow: hidden;
+  transition: border-color 0.22s ease;
+}
+.pext-acc-item.is-open {
+  border-color: rgba(45, 212, 133, 0.56);
+}
+.pext-acc-item.is-faq.is-open {
+  border-color: rgba(56, 189, 248, 0.56);
+}
+.pext-acc-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  font-family: inherit;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: right;
+  cursor: pointer;
+}
+.pext-acc-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(45, 212, 133, 0.14);
+  border: 1px solid rgba(45, 212, 133, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.pext-acc-item.is-faq .pext-acc-ico {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+.pext-acc-title {
+  font-size: 13px;
+  font-weight: 900;
+  flex: 1;
+}
+.pext-acc-item.is-open .pext-acc-title {
+  color: #fef08a;
+}
+.pext-acc-arrow {
+  font-size: 18px;
+  font-weight: 900;
+  color: #2dd485;
+  transition: transform 0.24s ease;
+  line-height: 1;
+}
+.pext-acc-item.is-open .pext-acc-arrow {
+  transform: rotate(180deg);
+  color: #f5c542;
+}
+.pext-acc-body {
+  display: none;
+  padding: 0 14px 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  animation: pextFadeIn 0.26s ease;
+}
+.pext-acc-item.is-open .pext-acc-body {
+  display: block;
+}
+.pext-acc-body p {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.68;
+}
+.pext-acc-body strong {
+  color: #2dd485;
+}
+@keyframes pextFadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
